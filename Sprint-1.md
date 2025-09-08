@@ -3,7 +3,7 @@
 ### Requisitos da solução
 #### Requisitos funcionais:
 
-**Resumo:** _Em uma rede ethernet de dispositivos IoT, implementar mecanismos de detecção de comportamento malicioso através de recursos externos e não invasivos para a análises de segurança no apoio a tomada de decisões reativas e proativas._
+**Resumo:** _Em uma rede ethernet de dispositivos IoT, implementar ferramentas e mecanismos de detecção de vulnerabilidades e comportamento malicioso através de recursos externos e não invasivos para análises de segurança no apoio a tomada de decisões reativas e proativas._
 
 1. Obtenção e armazenamento de tráfego de rede no enlace dos clientes IoT e o servidor gateway;
 1. Exportação de logs (pelo menos DHCP, DNS e Firewall) do servidor gateway para ferramenta que centralize os registros;
