@@ -5,11 +5,11 @@
 
 **Resumo:** _Em uma rede ethernet de dispositivos IoT, implementar mecanismos de detecção de comportamento malicioso através de recursos externos e não invasivos para a análises de segurança no apoio a tomada de decisões reativas e proativas._
 
-- Obtenção e armazenamento de tráfego de rede no enlace dos clientes IoT e o servidor gateway;
-- Exportação de logs (pelo menos DHCP, DNS e Firewall) do servidor gateway para ferramenta que centralize os registros;
-- Criação de ferramenta para processamento e sumarização de dados de tráfego de rede;
-- Criação de ferramenta de processamento de registros de log para correlação com dados de tráfego;
-- Utilização de IA para geração de relatórios sobre comportamento malicioso.
+1. Obtenção e armazenamento de tráfego de rede no enlace dos clientes IoT e o servidor gateway;
+1. Exportação de logs (pelo menos DHCP, DNS e Firewall) do servidor gateway para ferramenta que centralize os registros;
+1. Processamento, categorização e sumarização de dados de tráfego de rede;
+1. Processamento de registros de log para correlação direta com dados de tráfego;
+1. Geração de relatórios sobre vulnerabilidades e comportamento malicioso.
 
 [![](https://mermaid.ink/img/pako:eNpNUdFqwjAU_ZVwnxxUaTe1XRkDbVELG4zNpzU-hOZaw2xSklSn4r8vbYdb8nLPOfecG3IvUCiOEMN2r47FjmlL1imVszyTFrVEu3GAPA2Hz2Sef6A-CK40WTKLR3Zy2rzXkvwdOZJMrR2X9NwyT4WplRFWHJTpels6_YtxjoTVttHMqYtOXQ3etCrQGFahtKptSRlXhiB5UaW5ozLt-6hcdUXWv3TLCiSFqkg2u01a5IPEhWi2F2f2O68L2YAHpRYc4i3bG_SgQl2xFsOFSkIo2B1WSCF2JWf6iwKVV2eqmfxUqoLY6sbZtGrK3S2kqbn7llSwUrPqxmqUHHWiGmkhDsIuA-ILfLcoGoVhELk7GU8egkcPThBHo2kUjsNpeB_4_jSaXj04dzP9URRO_H8n8AC5sEq_9ivsNnn9AS2UkgM?type=png)](https://mermaid.live/edit#pako:eNpNUdFqwjAU_ZVwnxxUaTe1XRkDbVELG4zNpzU-hOZaw2xSklSn4r8vbYdb8nLPOfecG3IvUCiOEMN2r47FjmlL1imVszyTFrVEu3GAPA2Hz2Sef6A-CK40WTKLR3Zy2rzXkvwdOZJMrR2X9NwyT4WplRFWHJTpels6_YtxjoTVttHMqYtOXQ3etCrQGFahtKptSRlXhiB5UaW5ozLt-6hcdUXWv3TLCiSFqkg2u01a5IPEhWi2F2f2O68L2YAHpRYc4i3bG_SgQl2xFsOFSkIo2B1WSCF2JWf6iwKVV2eqmfxUqoLY6sbZtGrK3S2kqbn7llSwUrPqxmqUHHWiGmkhDsIuA-ILfLcoGoVhELk7GU8egkcPThBHo2kUjsNpeB_4_jSaXj04dzP9URRO_H8n8AC5sEq_9ivsNnn9AS2UkgM)
 
@@ -22,5 +22,5 @@
   - Ferramenta deve ser capaz de sumarizar informações por cliente e outros conjuntos de elementos identificadores de tráfego (porta, origem, destino, protocolo, entre outros);
 - Desenvolvimento de ferramenta para análise de registros dos serviços de rede do gateway:
   - Ferramenta deve extrair informações baseadas por tipo de serviço, janela de tempo e outros elementos identificadores de cliente; 
-- Integração com IA para geração de relatórios e insights sobre comportamento malicioso:
-  - Em avaliação. 
+- Integração com IA para geração de relatórios e insights sobre comportamento malicioso e vulnerabilidades:
+  - Em avaliação com a Disciplina Laboratório de Inteligência Artificial Aplicada. 
