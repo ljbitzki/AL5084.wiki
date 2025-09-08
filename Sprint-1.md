@@ -15,9 +15,9 @@
 
 #### Requisitos não funcionais:
 - Criação de mecanismo de captura e armazenamento de dados brutos de tráfego de rede:
-  - Armazenamento deve ser fracionado e identificado em ordem cronológica, com retenção dos dados de pelo menos os últimos 7 dias.
+  - Armazenamento deve ser fracionado e identificado em ordem cronológica, com retenção dos dados de pelo menos os últimos **_n_** dias (dependendo do volume e capacidade).
 - Definição e implementação de ferramenta de armazenamento centralizado dos logs dos serviços de rede oferecidos pelo equipamento gateway da rede:
-  - A retenção dos registros deve ser feita em ferramenta que possibilite consultas complexas via API.
+  - A retenção dos registros deve ser feita em ferramenta que possibilite consultas complexas diretamente via API, possibilitando sumarizações por identificadores específicos (serviços, portas, clientes, etc).
 - Desenvolvimento de ferramenta para análise de dados de tráfego:
   - Ferramenta deve ser capaz de sumarizar informações por cliente e outros conjuntos de elementos identificadores de tráfego (porta, origem, destino, protocolo, entre outros);
 - Desenvolvimento de ferramenta para análise de registros dos serviços de rede do gateway:
