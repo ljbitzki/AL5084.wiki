@@ -24,4 +24,8 @@
 - Desenvolvimento de ferramenta para análise de registros dos serviços de rede do gateway:
   - Ferramenta deve extrair informações baseadas por tipo de serviço, janela de tempo e outros elementos identificadores de cliente; 
 - Integração com IA para geração de relatórios e insights sobre comportamento malicioso e vulnerabilidades:
-  - Em avaliação com a Disciplina Laboratório de Inteligência Artificial Aplicada. 
+  - Em avaliação com a Disciplina Laboratório de Inteligência Artificial Aplicada.
+
+## Meta 2: 15/09/2025
+### Arquitetura inicial e stack
+
