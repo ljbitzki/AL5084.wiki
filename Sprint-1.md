@@ -1,6 +1,6 @@
 # Sprint 1
 ## Meta 1: 08/09/2025
-### Requisitos da solução
+### Definição de requisitos funcionais e não funcionais para a solução
 
 ~~**Resumo:** _Em uma rede ethernet de dispositivos IoT, implementar ferramentas e mecanismos de detecção de vulnerabilidades e comportamento malicioso através de recursos externos e não invasivos para análises de segurança no apoio a tomada de decisões reativas e proativas._~~ _(substituído em 10/09/2025)_
 
@@ -28,17 +28,26 @@
 
 ## Meta 2: 15/09/2025
 
-### Arquitetura inicial e stack
+### Estabelecimento da arquitetura inicial e definição de stack de tecnologia
 
-#### Arquitetura inicial
+#### Arquitetura inicial:
 
-[![](https://mermaid.ink/img/pako:eNo9UsFu2kAQ_ZXVnIzkoMU2NVhVJWRXlqVQEKBEqp3Dyh7AKt5F43XSBPE1OfTennpNfixrm3Db92bee7OjOUGuCoQAtgf1lO8FabaJMpn8SBOpkSTqhxaxrzc339hqsUlXSqMoFBnawJ6P79M10mNpaBYLjU_i2ZTj-76atCoskCVq05p9qqLvd2lU1kdVl7p8VPXFsS3Nk1U6L4m6GAM6MpwtrWuMsQvFUTck2NvfQSZvF3HvulwtQmtJKse6FhVKrdreyIxcM2S3alezt39GYNzYZ383awuMS2qFRkTiUL6IS1Av-j8ws7TdXWe0ttIYSbz_eX-9JGhRm20Z6ySZWf36tiJHlquKJbOHweXXa7BhR2UBwVYcarShQqpEi-GUScYy0HusMIPAPAtBvzLI5NmIjkL-VKqCQFNjZKSa3f5q0hwLs_ioFDsS1ZUllAVSqBqpIZj4vDOB4AS_IXD4dMjHnj8d-77jO87EhmcIRpwPPT7lrjtx3NFo4o7PNrx0sXzoeyPX1Lwvvjd2OXdswKLUiub9CXWXdP4AUbC8lw?type=png)](https://mermaid.live/edit#pako:eNo9UsFu2kAQ_ZXVnIzkoMU2NVhVJWRXlqVQEKBEqp3Dyh7AKt5F43XSBPE1OfTennpNfixrm3Db92bee7OjOUGuCoQAtgf1lO8FabaJMpn8SBOpkSTqhxaxrzc339hqsUlXSqMoFBnawJ6P79M10mNpaBYLjU_i2ZTj-76atCoskCVq05p9qqLvd2lU1kdVl7p8VPXFsS3Nk1U6L4m6GAM6MpwtrWuMsQvFUTck2NvfQSZvF3HvulwtQmtJKse6FhVKrdreyIxcM2S3alezt39GYNzYZ383awuMS2qFRkTiUL6IS1Av-j8ws7TdXWe0ttIYSbz_eX-9JGhRm20Z6ySZWf36tiJHlquKJbOHweXXa7BhR2UBwVYcarShQqpEi-GUScYy0HusMIPAPAtBvzLI5NmIjkL-VKqCQFNjZKSa3f5q0hwLs_ioFDsS1ZUllAVSqBqpIZj4vDOB4AS_IXD4dMjHnj8d-77jO87EhmcIRpwPPT7lrjtx3NFo4o7PNrx0sXzoeyPX1Lwvvjd2OXdswKLUiub9CXWXdP4AUbC8lw)
+A arquitetura inicial terá cinco camadas principais:
 
-#### Stack
+1. Camada de captura e coleta de tráfego bruto da rede dos dispositivos IoT
+1. Camada de centralização de logs do gateway da rede
+1. Camada de processamento de arquivos coletados e correlação com logs
+1. Camada de geração de datasets
+1. _Camada de interface com LLMs para análise de comportamento*_
 
-Em se tratando de 
+[![](https://mermaid.ink/img/pako:eNo9Uk1v2kAU_CurdwKJoMWYOraqSsiuLEuhIECNVJvDyn6AVbyL1uukCeKQ39JD7_049Jr8k_6SvrVJbjszb2bervYEuSoQAtge1H2-F9qwdZTJ5FOaSINaotlYxN5fXX1gy_k6XSqDolCaaIIdH9-mK9R3JdEsFgbvxQPJ8W2nJtaFBbJErW3Yqyv6-DmNyvqo6tKUd6q-JFpplizTWal1W0OgJcPpIu2F4mgaLRiyUB3QCPb8t08zN_O4C10s52FvoVWOdS0qlEYxao5o45o8N2pXs-df_UxSGHudb1e1gFKogUxaHMpHe0tr7kw_bY2dbiejVS-NUYuXHy_fLw1G1GjYv6ffG4pPkmmve8GtyJHlqmLJlMQ_m_7l8isYwE6XBQRbcahxABXqSlgMp0wyloHZY4UZBHQshP6aQSbPZDoK-UWpCgKjG7Jp1ez2byHNsaD3j0qx06J6YzXKAnWoGmkgGHHXaVMgOME3CBzuD_nE9fyJ5zme41wP4AEC3x-63Of-9cjljsdH4_MAHttaPvTc0Zg0953nTsacUxoWpVF61v2k9kOd_wMEFMBr?type=png)](https://mermaid.live/edit#pako:eNo9Uk1v2kAU_CurdwKJoMWYOraqSsiuLEuhIECNVJvDyn6AVbyL1uukCeKQ39JD7_049Jr8k_6SvrVJbjszb2bervYEuSoQAtge1H2-F9qwdZTJ5FOaSINaotlYxN5fXX1gy_k6XSqDolCaaIIdH9-mK9R3JdEsFgbvxQPJ8W2nJtaFBbJErW3Yqyv6-DmNyvqo6tKUd6q-JFpplizTWal1W0OgJcPpIu2F4mgaLRiyUB3QCPb8t08zN_O4C10s52FvoVWOdS0qlEYxao5o45o8N2pXs-df_UxSGHudb1e1gFKogUxaHMpHe0tr7kw_bY2dbiejVS-NUYuXHy_fLw1G1GjYv6ffG4pPkmmve8GtyJHlqmLJlMQ_m_7l8isYwE6XBQRbcahxABXqSlgMp0wyloHZY4UZBHQshP6aQSbPZDoK-UWpCgKjG7Jp1ez2byHNsaD3j0qx06J6YzXKAnWoGmkgGHHXaVMgOME3CBzuD_nE9fyJ5zme41wP4AEC3x-63Of-9cjljsdH4_MAHttaPvTc0Zg0953nTsacUxoWpVF61v2k9kOd_wMEFMBr)
 
-* Python
-* Gaylog
-* Scapy
-* CICFlowMeter
+#### Stack de tecnologias:
+
+* Python 
+  * Scapy (Captura de tráfego)
+  * Pandas (Manipulação de dados)
+* Gaylog (Centralizador de logs)
+* Zeek (Análise de eventos e comportamentos de rede)
+* Argus (Processamento de fluxos)
+* CICFlowMeter (Processamento de fluxos)
