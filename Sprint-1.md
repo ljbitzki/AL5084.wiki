@@ -2,7 +2,9 @@
 ## Meta 1: 08/09/2025
 ### Requisitos da solução
 
-**Resumo:** _Em uma rede ethernet de dispositivos IoT, implementar ferramentas e mecanismos de detecção de vulnerabilidades e comportamento malicioso através de recursos externos e não invasivos para análises de segurança no apoio a tomada de decisões reativas e proativas._
+~~**Resumo:** _Em uma rede ethernet de dispositivos IoT, implementar ferramentas e mecanismos de detecção de vulnerabilidades e comportamento malicioso através de recursos externos e não invasivos para análises de segurança no apoio a tomada de decisões reativas e proativas._~~ _(substituído em 10/09/2025)_
+
+**Resumo:** _Em uma rede ethernet de dispositivos IoT, implementar ferramentas e mecanismos captura de tráfego da rede de dispositivos e centralização de logs do gateway da rede, para a geração de **datasets** que serão posteriormente disponibilizados para análise de detecção de vulnerabilidades, comportamento malicioso e no apoio a tomada de decisões reativas e proativas em políticas de segurança._
 
 #### Requisitos funcionais:
 
@@ -11,8 +13,6 @@
 1. Processamento, categorização e sumarização de dados de tráfego de rede;
 1. Processamento de registros de log do gateway da rede para correlação direta com dados de tráfego dos dispositivos;
 1. Geração de relatórios sobre vulnerabilidades e comportamento malicioso com apoio de IA.
-
-[![](https://mermaid.ink/img/pako:eNpNUdFqwjAU_ZVwnxxUaTe1XRkDbVELG4zNpzU-hOZaw2xSklSn4r8vbYdb8nLPOfecG3IvUCiOEMN2r47FjmlL1imVszyTFrVEu3GAPA2Hz2Sef6A-CK40WTKLR3Zy2rzXkvwdOZJMrR2X9NwyT4WplRFWHJTpels6_YtxjoTVttHMqYtOXQ3etCrQGFahtKptSRlXhiB5UaW5ozLt-6hcdUXWv3TLCiSFqkg2u01a5IPEhWi2F2f2O68L2YAHpRYc4i3bG_SgQl2xFsOFSkIo2B1WSCF2JWf6iwKVV2eqmfxUqoLY6sbZtGrK3S2kqbn7llSwUrPqxmqUHHWiGmkhDsIuA-ILfLcoGoVhELk7GU8egkcPThBHo2kUjsNpeB_4_jSaXj04dzP9URRO_H8n8AC5sEq_9ivsNnn9AS2UkgM?type=png)](https://mermaid.live/edit#pako:eNpNUdFqwjAU_ZVwnxxUaTe1XRkDbVELG4zNpzU-hOZaw2xSklSn4r8vbYdb8nLPOfecG3IvUCiOEMN2r47FjmlL1imVszyTFrVEu3GAPA2Hz2Sef6A-CK40WTKLR3Zy2rzXkvwdOZJMrR2X9NwyT4WplRFWHJTpels6_YtxjoTVttHMqYtOXQ3etCrQGFahtKptSRlXhiB5UaW5ozLt-6hcdUXWv3TLCiSFqkg2u01a5IPEhWi2F2f2O68L2YAHpRYc4i3bG_SgQl2xFsOFSkIo2B1WSCF2JWf6iwKVV2eqmfxUqoLY6sbZtGrK3S2kqbn7llSwUrPqxmqUHHWiGmkhDsIuA-ILfLcoGoVhELk7GU8egkcPThBHo2kUjsNpeB_4_jSaXj04dzP9URRO_H8n8AC5sEq_9ivsNnn9AS2UkgM)
 
 #### Requisitos não funcionais:
 - Criação de mecanismo de captura e armazenamento de dados brutos de tráfego de rede:
@@ -27,5 +27,18 @@
   - Em avaliação com a Disciplina Laboratório de Inteligência Artificial Aplicada.
 
 ## Meta 2: 15/09/2025
+
 ### Arquitetura inicial e stack
 
+#### Arquitetura inicial
+
+[![](https://mermaid.ink/img/pako:eNo9UsFu2kAQ_ZXVnIzkoMU2NVhVJWRXlqVQEKBEqp3Dyh7AKt5F43XSBPE1OfTennpNfixrm3Db92bee7OjOUGuCoQAtgf1lO8FabaJMpn8SBOpkSTqhxaxrzc339hqsUlXSqMoFBnawJ6P79M10mNpaBYLjU_i2ZTj-76atCoskCVq05p9qqLvd2lU1kdVl7p8VPXFsS3Nk1U6L4m6GAM6MpwtrWuMsQvFUTck2NvfQSZvF3HvulwtQmtJKse6FhVKrdreyIxcM2S3alezt39GYNzYZ383awuMS2qFRkTiUL6IS1Av-j8ws7TdXWe0ttIYSbz_eX-9JGhRm20Z6ySZWf36tiJHlquKJbOHweXXa7BhR2UBwVYcarShQqpEi-GUScYy0HusMIPAPAtBvzLI5NmIjkL-VKqCQFNjZKSa3f5q0hwLs_ioFDsS1ZUllAVSqBqpIZj4vDOB4AS_IXD4dMjHnj8d-77jO87EhmcIRpwPPT7lrjtx3NFo4o7PNrx0sXzoeyPX1Lwvvjd2OXdswKLUiub9CXWXdP4AUbC8lw?type=png)](https://mermaid.live/edit#pako:eNo9UsFu2kAQ_ZXVnIzkoMU2NVhVJWRXlqVQEKBEqp3Dyh7AKt5F43XSBPE1OfTennpNfixrm3Db92bee7OjOUGuCoQAtgf1lO8FabaJMpn8SBOpkSTqhxaxrzc339hqsUlXSqMoFBnawJ6P79M10mNpaBYLjU_i2ZTj-76atCoskCVq05p9qqLvd2lU1kdVl7p8VPXFsS3Nk1U6L4m6GAM6MpwtrWuMsQvFUTck2NvfQSZvF3HvulwtQmtJKse6FhVKrdreyIxcM2S3alezt39GYNzYZ383awuMS2qFRkTiUL6IS1Av-j8ws7TdXWe0ttIYSbz_eX-9JGhRm20Z6ySZWf36tiJHlquKJbOHweXXa7BhR2UBwVYcarShQqpEi-GUScYy0HusMIPAPAtBvzLI5NmIjkL-VKqCQFNjZKSa3f5q0hwLs_ioFDsS1ZUllAVSqBqpIZj4vDOB4AS_IXD4dMjHnj8d-77jO87EhmcIRpwPPT7lrjtx3NFo4o7PNrx0sXzoeyPX1Lwvvjd2OXdswKLUiub9CXWXdP4AUbC8lw)
+
+#### Stack
+
+Em se tratando de 
+
+* Python
+* Gaylog
+* Scapy
+* CICFlowMeter
