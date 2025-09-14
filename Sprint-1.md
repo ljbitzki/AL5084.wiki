@@ -4,7 +4,7 @@
 
 ~~**Resumo:** _Em uma rede ethernet de dispositivos IoT, implementar ferramentas e mecanismos de detecção de vulnerabilidades e comportamento malicioso através de recursos externos e não invasivos para análises de segurança no apoio a tomada de decisões reativas e proativas._~~ _(substituído em 10/09/2025)_
 
-**Resumo:** _Em uma rede ethernet de dispositivos IoT, implementar ferramentas e mecanismos captura de tráfego da rede de dispositivos e centralização de logs do gateway da rede, para a geração de **datasets** que serão posteriormente disponibilizados para análise de detecção de vulnerabilidades, comportamento malicioso e no apoio a tomada de decisões reativas e proativas em políticas de segurança._
+**Resumo:** _Em uma rede ethernet de dispositivos IoT, implementar ferramentas e mecanismos captura de tráfego da rede de dispositivos e centralização de logs do gateway da rede, para a geração de **datasets** que serão posteriormente utilizados para análise de detecção de vulnerabilidades, comportamento malicioso e no apoio a tomada de decisões reativas e proativas em políticas de segurança._
 
 #### Requisitos funcionais:
 
@@ -35,10 +35,15 @@
 A arquitetura inicial terá cinco camadas principais:
 
 1. Camada de captura e coleta de tráfego bruto da rede dos dispositivos IoT
-1. Camada de centralização de logs do gateway da rede
-1. Camada de processamento de arquivos coletados e correlação com logs
-1. Camada de geração de datasets
-1. _Camada de interface com LLMs para análise de comportamento*_
+> Nesta camada será possível o acionamento de coleta contínua, ou com início e término sob demanda de coleta bruta ou com filtros de elementos de comunicação, armazenamento estático linear e cronológico com retenção de dados para análise assíncrona.
+2. Camada de centralização de logs do gateway da rede
+> Camada onde será possível a criação de um ou mais canais de armazenamento de registros de logs do gateway da rede e dos sensores de análise de comportamento
+3. Camada de processamento de arquivos coletados e correlação com logs
+> Ferramenta a ser desenvolvida em Python para o processamento dos arquivos e logs armazenados, em preparação para geração do dados que serão usados como base na geração dos datasets
+4. Camada de geração de datasets
+> Ferramenta a ser desenvolvida para a geração de datasets anonimizados com colunas de interesse para a análise estática e pesquisa específica
+5. _Camada de interface com IA para ingestão de dataset para análise de comportamento, ataques e vulnerabilidades*_
+> Ferramenta a ser desenvolvida para análises de dataset com apoio de SLMs, LLMs e/ou ML, dependendo do contexto de segurança que queira ser analisado.
 
 [![](https://mermaid.ink/img/pako:eNo9Uk1v2kAU_CurdwKJoMWYOraqSsiuLEuhIECNVJvDyn6AVbyL1uukCeKQ39JD7_049Jr8k_6SvrVJbjszb2bervYEuSoQAtge1H2-F9qwdZTJ5FOaSINaotlYxN5fXX1gy_k6XSqDolCaaIIdH9-mK9R3JdEsFgbvxQPJ8W2nJtaFBbJErW3Yqyv6-DmNyvqo6tKUd6q-JFpplizTWal1W0OgJcPpIu2F4mgaLRiyUB3QCPb8t08zN_O4C10s52FvoVWOdS0qlEYxao5o45o8N2pXs-df_UxSGHudb1e1gFKogUxaHMpHe0tr7kw_bY2dbiejVS-NUYuXHy_fLw1G1GjYv6ffG4pPkmmve8GtyJHlqmLJlMQ_m_7l8isYwE6XBQRbcahxABXqSlgMp0wyloHZY4UZBHQshP6aQSbPZDoK-UWpCgKjG7Jp1ez2byHNsaD3j0qx06J6YzXKAnWoGmkgGHHXaVMgOME3CBzuD_nE9fyJ5zme41wP4AEC3x-63Of-9cjljsdH4_MAHttaPvTc0Zg0953nTsacUxoWpVF61v2k9kOd_wMEFMBr?type=png)](https://mermaid.live/edit#pako:eNo9Uk1v2kAU_CurdwKJoMWYOraqSsiuLEuhIECNVJvDyn6AVbyL1uukCeKQ39JD7_049Jr8k_6SvrVJbjszb2bervYEuSoQAtge1H2-F9qwdZTJ5FOaSINaotlYxN5fXX1gy_k6XSqDolCaaIIdH9-mK9R3JdEsFgbvxQPJ8W2nJtaFBbJErW3Yqyv6-DmNyvqo6tKUd6q-JFpplizTWal1W0OgJcPpIu2F4mgaLRiyUB3QCPb8t08zN_O4C10s52FvoVWOdS0qlEYxao5o45o8N2pXs-df_UxSGHudb1e1gFKogUxaHMpHe0tr7kw_bY2dbiejVS-NUYuXHy_fLw1G1GjYv6ffG4pPkmmve8GtyJHlqmLJlMQ_m_7l8isYwE6XBQRbcahxABXqSlgMp0wyloHZY4UZBHQshP6aQSbPZDoK-UWpCgKjG7Jp1ez2byHNsaD3j0qx06J6YzXKAnWoGmkgGHHXaVMgOME3CBzuD_nE9fyJ5zme41wP4AEC3x-63Of-9cjljsdH4_MAHttaPvTc0Zg0953nTsacUxoWpVF61v2k9kOd_wMEFMBr)
 
@@ -48,6 +53,6 @@ A arquitetura inicial terá cinco camadas principais:
   * Scapy (Captura de tráfego)
   * Pandas (Manipulação de dados)
 * Gaylog (Centralizador de logs)
-* Zeek (Análise de eventos e comportamentos de rede)
-* Argus (Processamento de fluxos)
+* Zeek (Sensor de análise de eventos e comportamentos de rede)
+* Argus (Sumarização de tráfego)
 * CICFlowMeter (Processamento de fluxos)
