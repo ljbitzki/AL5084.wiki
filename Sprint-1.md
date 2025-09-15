@@ -32,20 +32,19 @@
 
 #### Arquitetura inicial:
 
-A arquitetura inicial terá cinco camadas principais (ferramentas CLI):
+A arquitetura inicial terá quatro camadas principais (ferramentas CLI):
 
-1. Camada de captura e coleta de tráfego bruto da rede dos dispositivos IoT
+1. Camada de captura e coleta de tráfego bruto da rede dos dispositivos IoT e centralização de logs do gateway da rede e armazenamento de metadados de alertas
 > *Ferramenta a ser desenvolvida* para o acionamento de coleta contínua ou com início e término sob demanda, de coleta bruta ou com filtros de elementos de comunicação, armazenamento estático linear e cronológico com retenção de dados para análise assíncrona.
-2. Camada de centralização de logs do gateway da rede e armazenamento de metadados de alertas
-> Camada em que será implementado sistema existente, onde possível a criação de um ou mais canais de armazenamento de registros de logs do gateway da rede e dos sensores de análise de comportamento, com API para possibilitar a consulta externa
-3. Camada de processamento de arquivos coletados e correlação com logs
+> A centralização dos logs e metadados será implementado sistema existente, onde possível a criação de um ou mais canais de armazenamento de registros de logs do gateway da rede e dos sensores de análise de comportamento, com API para possibilitar a consulta externa
+2. Camada de processamento de arquivos coletados e correlação com logs
 > *Ferramenta a ser desenvolvida* para o processamento dos arquivos e logs armazenados, em preparação para geração do dados que serão usados como base na geração dos datasets
-4. Camada de geração de datasets
+3. Camada de geração de datasets
 > *Ferramenta a ser desenvolvida* para a geração de datasets anonimizados com colunas de interesse para a análise estática e pesquisa específica
-5. _Camada de interface com IA para ingestão de dataset para análise de comportamento, ataques e vulnerabilidades*_
+4. _Camada de interface com IA para ingestão de dataset para análise de comportamento, ataques e vulnerabilidades*_
 > *Ferramenta a ser desenvolvida* para análises de dataset com apoio de SLMs, LLMs e/ou ML, dependendo do contexto de segurança que queira ser analisado.
 
-[![](https://mermaid.ink/img/pako:eNo9Uk1v2kAU_CurdwKJoMWYOraqSsiuLEuhIECNVJvDyn6AVbyL1uukCeKQ39JD7_049Jr8k_6SvrVJbjszb2bervYEuSoQAtge1H2-F9qwdZTJ5FOaSINaotlYxN5fXX1gy_k6XSqDolCaaIIdH9-mK9R3JdEsFgbvxQPJ8W2nJtaFBbJErW3Yqyv6-DmNyvqo6tKUd6q-JFpplizTWal1W0OgJcPpIu2F4mgaLRiyUB3QCPb8t08zN_O4C10s52FvoVWOdS0qlEYxao5o45o8N2pXs-df_UxSGHudb1e1gFKogUxaHMpHe0tr7kw_bY2dbiejVS-NUYuXHy_fLw1G1GjYv6ffG4pPkmmve8GtyJHlqmLJlMQ_m_7l8isYwE6XBQRbcahxABXqSlgMp0wyloHZY4UZBHQshP6aQSbPZDoK-UWpCgKjG7Jp1ez2byHNsaD3j0qx06J6YzXKAnWoGmkgGHHXaVMgOME3CBzuD_nE9fyJ5zme41wP4AEC3x-63Of-9cjljsdH4_MAHttaPvTc0Zg0953nTsacUxoWpVF61v2k9kOd_wMEFMBr?type=png)](https://mermaid.live/edit#pako:eNo9Uk1v2kAU_CurdwKJoMWYOraqSsiuLEuhIECNVJvDyn6AVbyL1uukCeKQ39JD7_049Jr8k_6SvrVJbjszb2bervYEuSoQAtge1H2-F9qwdZTJ5FOaSINaotlYxN5fXX1gy_k6XSqDolCaaIIdH9-mK9R3JdEsFgbvxQPJ8W2nJtaFBbJErW3Yqyv6-DmNyvqo6tKUd6q-JFpplizTWal1W0OgJcPpIu2F4mgaLRiyUB3QCPb8t08zN_O4C10s52FvoVWOdS0qlEYxao5o45o8N2pXs-df_UxSGHudb1e1gFKogUxaHMpHe0tr7kw_bY2dbiejVS-NUYuXHy_fLw1G1GjYv6ffG4pPkmmve8GtyJHlqmLJlMQ_m_7l8isYwE6XBQRbcahxABXqSlgMp0wyloHZY4UZBHQshP6aQSbPZDoK-UWpCgKjG7Jp1ez2byHNsaD3j0qx06J6YzXKAnWoGmkgGHHXaVMgOME3CBzuD_nE9fyJ5zme41wP4AEC3x-63Of-9cjljsdH4_MAHttaPvTc0Zg0953nTsacUxoWpVF61v2k9kOd_wMEFMBr)
+[![](https://mermaid.ink/img/pako:eNo9UsFum0AQ_ZXVnLBELIxxCaiKZEGFkOLasq1GKviwgrGNYnatYUmaWD7kW3LIve0lV-dP-iVdwPFt35t5783uzgEymSP4sN7Jx2zLSbFlmIr4exILhSRQrRrEvl5d3bD5dJnMpUKeS9K0hh0f3SULpIdC0yziCh_5ky5Hd101blSYI4vlsjH7VIXffiRhUe1lVajiQVZnx6Y0iefJpCBqYzRoyWA8My4x2i7ge1UTZ6f3Xipup1HnOptPA2NGMsOq4iUKJZveUI9cMWS3clOx028t0G7ss7-dtQHaJTECLSK-K575OagTvff0LE132xkujCRC4h9vH6_nBMUrVOz0Z6Xd43hsdC-45hmyTJYsHrN_L39XvfPlF6kAEzZU5OCv-a5CE0qkkjcYDqlgLAW1xRJT8PUx53SfQiqOWrTn4qeUJfiKai0jWW-2F5N6n-sfCAu-IV5eWEKRIwWyFgp8Z9B6gH-AX-Dblte3Ro7rjVzXdm372oQn8D2v71ie5V0PHMt2rcHwaMJzG2r1XWcw1DXni-uMhpZlm4B5oSRNuk1qF-r4H225wNg?type=png)](https://mermaid.live/edit#pako:eNo9UsFum0AQ_ZXVnLBELIxxCaiKZEGFkOLasq1GKviwgrGNYnatYUmaWD7kW3LIve0lV-dP-iVdwPFt35t5783uzgEymSP4sN7Jx2zLSbFlmIr4exILhSRQrRrEvl5d3bD5dJnMpUKeS9K0hh0f3SULpIdC0yziCh_5ky5Hd101blSYI4vlsjH7VIXffiRhUe1lVajiQVZnx6Y0iefJpCBqYzRoyWA8My4x2i7ge1UTZ6f3Xipup1HnOptPA2NGMsOq4iUKJZveUI9cMWS3clOx028t0G7ss7-dtQHaJTECLSK-K575OagTvff0LE132xkujCRC4h9vH6_nBMUrVOz0Z6Xd43hsdC-45hmyTJYsHrN_L39XvfPlF6kAEzZU5OCv-a5CE0qkkjcYDqlgLAW1xRJT8PUx53SfQiqOWrTn4qeUJfiKai0jWW-2F5N6n-sfCAu-IV5eWEKRIwWyFgp8Z9B6gH-AX-Dblte3Ro7rjVzXdm372oQn8D2v71ie5V0PHMt2rcHwaMJzG2r1XWcw1DXni-uMhpZlm4B5oSRNuk1qF-r4H225wNg)
 
 ### **ADRs Iniciais**
 
@@ -54,8 +53,6 @@ A arquitetura inicial terá cinco camadas principais (ferramentas CLI):
 * **Opções consideradas:** Dados locais no próprio gateway, Syslog remoto e compartilhamento de filesystem de rede.
 * **Decisão:** Usar **Syslog para logs** e **NFS para compartilhamento de arquivos PCAP**. Os gateways IoT apenas capturam e enviam dados, o processamento e armazenamento ficam centralizados.
 * **Consequência:** Comunicação padronizada com os sistemas operacionais envolvidos, apesar de exigir configuração de envio e recepção. Facilita desenvolvimento, uma vez que o sistema operacional do gateway seria limitado (FreeBSD).
-
----
 
 ##### **ADR 002 – Armazenamento de dados de logs e metadados em serviço dedicado**
 
@@ -66,19 +63,15 @@ A arquitetura inicial terá cinco camadas principais (ferramentas CLI):
 * **Decisão:** Usar **Elasticsearch** via Graylog para armazenamento logs e metadados e consultas por API.
 * **Consequência:** Escalabilidade e flexibilidade de consultas, mas exige mais infraestrutura.
 
----
-
 ##### **ADR 003 – Ferramentas para operacionalizar a captura do Gateway e geração de metadados de logs e alertas**
 
 * **Opções consideradas:** tcpdump direto, Scapy, Argus, Zeek, Suricata.
 * **Decisão:**
   * **Scapy** para capturas brutas, por ser módulo Python com bastante flexibilidade.
-  * **Zeek** para metadados detalhados (fluxos e protocolos).
+  * **Zeek** para metadados detalhados de fluxos/protocolos e geração de alertas.
   * **Argus** para sumarização e correlação de tráfego.
   * **Suricata** inicialmente não será utilizado por demandar recursos que não estão disponíveis no momento. Poderá ser reconsiderado para uso futuro.
 * **Consequência:** Integração das ferramentas de manipulação dos dados brutos + dados de segurança + metadados.
-
----
 
 ##### **ADR 004 – Formato de dados dos datasets**
 
