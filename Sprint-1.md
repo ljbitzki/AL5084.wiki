@@ -32,7 +32,7 @@
 
 #### Arquitetura inicial:
 
-A arquitetura inicial terá cinco camadas principais:
+A arquitetura inicial terá cinco camadas principais (ferramentas CLI):
 
 1. Camada de captura e coleta de tráfego bruto da rede dos dispositivos IoT
 > *Ferramenta a ser desenvolvida* para o acionamento de coleta contínua ou com início e término sob demanda, de coleta bruta ou com filtros de elementos de comunicação, armazenamento estático linear e cronológico com retenção de dados para análise assíncrona.
@@ -49,7 +49,7 @@ A arquitetura inicial terá cinco camadas principais:
 
 ### **ADRs Iniciais**
 
-##### **ADR 001 – Centralização da Coleta de Dados do Gateway em Servidor Dedicado**
+##### **ADR 001 – Estrutura do armazenamento centralizado da coleta de dados do gateway**
 
 * **Opções consideradas:** Dados locais no próprio gateway, Syslog remoto e compartilhamento de filesystem de rede.
 * **Decisão:** Usar **Syslog para logs** e **NFS para compartilhamento de arquivos PCAP**. Os gateways IoT apenas capturam e enviam dados, o processamento e armazenamento ficam centralizados.
@@ -57,18 +57,18 @@ A arquitetura inicial terá cinco camadas principais:
 
 ---
 
-##### **ADR 002 – Armazenamento de Dados de Logs**
+##### **ADR 002 – Armazenamento de dados de logs e metadados em serviço dedicado**
 
 * **Opções consideradas:**
   * PostgreSQL/TimescaleDB (SQL, estruturado, séries temporais).
   * Elasticsearch/OpenSearch (busca flexível, indexação de logs).
-  * Apenas filesystem organizado (menos estrutura, maior simplicidade).
-* **Decisão:** Usar **Elasticsearch/OpenSearch** no Graylog para armazenamento logs e metadados e consultas por API.
+  * Apenas armazenamento organizado no filesystem (menos estrutura, maior simplicidade).
+* **Decisão:** Usar **Elasticsearch** via Graylog para armazenamento logs e metadados e consultas por API.
 * **Consequência:** Escalabilidade e flexibilidade de consultas, mas exige mais infraestrutura.
 
 ---
 
-##### **ADR 003 – Ferramentas de Captura no Gateway**
+##### **ADR 003 – Ferramentas para operacionalizar a captura do Gateway e geração de metadados de logs e alertas**
 
 * **Opções consideradas:** tcpdump direto, Scapy, Argus, Zeek, Suricata.
 * **Decisão:**
@@ -76,15 +76,15 @@ A arquitetura inicial terá cinco camadas principais:
   * **Zeek** para metadados detalhados (fluxos e protocolos).
   * **Argus** para sumarização e correlação de tráfego.
   * **Suricata** inicialmente não será utilizado por demandar recursos que não estão disponíveis no momento. Poderá ser reconsiderado para uso futuro.
-* **Consequência:** Cobertura completa (dados bruto + dados de segurança + metadados), mas maior consumo de CPU/memória no gateway.
+* **Consequência:** Integração das ferramentas de manipulação dos dados brutos + dados de segurança + metadados.
 
 ---
 
-##### **ADR 004 – Formato de Dataset Padrão**
+##### **ADR 004 – Formato de dados dos datasets**
 
 * **Opções consideradas:** PCAP puro, CICFlowMeter flows, Argus flow logs, JSON estruturado e CSV tabular.
-* **Decisão:** Adotar **PCAP para tráfego bruto estático**, **CICFlowMeter e Argus flows para correlação** e **saída de CSV tabular para metadados e alertas**.
-* **Consequência:** PCAP garante fidelidade total para análises futuras. Os fluxos e sumarizações permitirão a correlação dos dados e o CSV tabular é o formato mais utilizado na ingestão de dados por ferramentas existentes.
+* **Decisão:** Adotar **PCAP para tráfego bruto estático**, **CICFlowMeter e Argus flows para correlação** e **saída de CSV tabular para metadados e alertas**. Implementar possibilidade de múltiplos formatos de saída.
+* **Consequência:** PCAP garante fidelidade para análises futuras. Os fluxos e sumarizações permitirão a correlação dos dados e o CSV tabular é o formato mais utilizado na ingestão de dados por ferramentas existentes.
 
 ---
 
