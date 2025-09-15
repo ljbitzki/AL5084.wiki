@@ -47,6 +47,47 @@ A arquitetura inicial terá cinco camadas principais:
 
 [![](https://mermaid.ink/img/pako:eNo9Uk1v2kAU_CurdwKJoMWYOraqSsiuLEuhIECNVJvDyn6AVbyL1uukCeKQ39JD7_049Jr8k_6SvrVJbjszb2bervYEuSoQAtge1H2-F9qwdZTJ5FOaSINaotlYxN5fXX1gy_k6XSqDolCaaIIdH9-mK9R3JdEsFgbvxQPJ8W2nJtaFBbJErW3Yqyv6-DmNyvqo6tKUd6q-JFpplizTWal1W0OgJcPpIu2F4mgaLRiyUB3QCPb8t08zN_O4C10s52FvoVWOdS0qlEYxao5o45o8N2pXs-df_UxSGHudb1e1gFKogUxaHMpHe0tr7kw_bY2dbiejVS-NUYuXHy_fLw1G1GjYv6ffG4pPkmmve8GtyJHlqmLJlMQ_m_7l8isYwE6XBQRbcahxABXqSlgMp0wyloHZY4UZBHQshP6aQSbPZDoK-UWpCgKjG7Jp1ez2byHNsaD3j0qx06J6YzXKAnWoGmkgGHHXaVMgOME3CBzuD_nE9fyJ5zme41wP4AEC3x-63Of-9cjljsdH4_MAHttaPvTc0Zg0953nTsacUxoWpVF61v2k9kOd_wMEFMBr?type=png)](https://mermaid.live/edit#pako:eNo9Uk1v2kAU_CurdwKJoMWYOraqSsiuLEuhIECNVJvDyn6AVbyL1uukCeKQ39JD7_049Jr8k_6SvrVJbjszb2bervYEuSoQAtge1H2-F9qwdZTJ5FOaSINaotlYxN5fXX1gy_k6XSqDolCaaIIdH9-mK9R3JdEsFgbvxQPJ8W2nJtaFBbJErW3Yqyv6-DmNyvqo6tKUd6q-JFpplizTWal1W0OgJcPpIu2F4mgaLRiyUB3QCPb8t08zN_O4C10s52FvoVWOdS0qlEYxao5o45o8N2pXs-df_UxSGHudb1e1gFKogUxaHMpHe0tr7kw_bY2dbiejVS-NUYuXHy_fLw1G1GjYv6ffG4pPkmmve8GtyJHlqmLJlMQ_m_7l8isYwE6XBQRbcahxABXqSlgMp0wyloHZY4UZBHQshP6aQSbPZDoK-UWpCgKjG7Jp1ez2byHNsaD3j0qx06J6YzXKAnWoGmkgGHHXaVMgOME3CBzuD_nE9fyJ5zme41wP4AEC3x-63Of-9cjljsdH4_MAHttaPvTc0Zg0953nTsacUxoWpVF61v2k9kOd_wMEFMBr)
 
+## **ADRs Iniciais**
+
+### **ADR 001 – Centralização da Coleta de Dados do Gateway em Servidor Dedicado**
+
+* **Opções consideradas:** Dados locais no próprio gateway, Syslog remoto e compartilhamento de filesystem de rede.
+* **Decisão:** Usar **Syslog para logs** e **NFS para compartilhamento de arquivos PCAP**. Os gateways IoT apenas capturam e enviam dados, o processamento e armazenamento ficam centralizados.
+* **Consequência:** Comunicação padronizada com os sistemas operacionais envolvidos, apesar de exigir configuração de envio e recepção. Facilita desenvolvimento, uma vez que o sistema operacional do gateway seria limitado (FreeBSD).
+
+---
+
+### **ADR 002 – Armazenamento de Dados de Logs**
+
+* **Opções consideradas:**
+  * PostgreSQL/TimescaleDB (SQL, estruturado, séries temporais).
+  * Elasticsearch/OpenSearch (busca flexível, indexação de logs).
+  * Apenas filesystem organizado (menos estrutura, maior simplicidade).
+* **Decisão:** Usar **Elasticsearch/OpenSearch** no Graylog para armazenamento logs e metadados e consultas por API.
+* **Consequência:** Escalabilidade e flexibilidade de consultas, mas exige mais infraestrutura.
+
+---
+
+### **ADR 003 – Ferramentas de Captura no Gateway**
+
+* **Opções consideradas:** tcpdump direto, Scapy, Argus, Zeek, Suricata.
+* **Decisão:**
+  * **Scapy** para capturas brutas, por ser módulo Python com bastante flexibilidade.
+  * **Zeek** para metadados detalhados (fluxos e protocolos).
+  * **Argus** para sumarização e correlação de tráfego.
+  * **Suricata** inicialmente não será utilizado por demandar recursos que não estão disponíveis no momento. Poderá ser reconsiderado para uso futuro.
+* **Consequência:** Cobertura completa (dados bruto + dados de segurança + metadados), mas maior consumo de CPU/memória no gateway.
+
+---
+
+### **ADR 004 – Formato de Dataset Padrão**
+
+* **Opções consideradas:** PCAP puro, CICFlowMeter flows, Argus flow logs, JSON estruturado e CSV tabular.
+* **Decisão:** Adotar **PCAP para tráfego bruto estático, CICFlowMeter e Argus flows** e **CSV tabular para metadados e alertas**.
+* **Consequência:** PCAP garante fidelidade total para análises futuras; CSV tabular é o formato mais utilizado na ingestão de dados por ferramentas existentes.
+
+---
+
 #### Stack de tecnologias:
 
 * Python 
