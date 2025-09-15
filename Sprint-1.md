@@ -73,11 +73,11 @@ A arquitetura inicial terá quatro camadas principais (ferramentas CLI):
   * **Suricata** inicialmente não será utilizado por demandar recursos que não estão disponíveis no momento. Poderá ser reconsiderado para uso futuro.
 * **Consequência:** Integração das ferramentas de manipulação dos dados brutos + dados de segurança + metadados.
 
-##### **ADR 004 – Formato de dados dos datasets**
+##### **ADR 004 – Processamento de dados para geração dos datasets**
 
-* **Opções consideradas:** PCAP puro, CICFlowMeter flows, Argus flow logs, JSON estruturado e CSV tabular.
-* **Decisão:** Adotar **PCAP para tráfego bruto estático**, **CICFlowMeter e Argus flows para correlação** e **saída de CSV tabular para metadados e alertas**. Implementar possibilidade de múltiplos formatos de saída.
-* **Consequência:** PCAP garante fidelidade para análises futuras. Os fluxos e sumarizações permitirão a correlação dos dados e o CSV tabular é o formato mais utilizado na ingestão de dados por ferramentas existentes.
+* **Opções consideradas:** PCAP puro, pycapkit, Scapy, Pandas, CICFlowMeter flows, Argus flow logs.
+* **Decisão:** Adotar **Scapy** para filtragem de tráfego bruto estático armazenado, **CICFlowMeter e Argus flows** para geração de fluxos e correlação, **Pandas** para manipulação de dados e saída de CSV tabular dos relacionamentos de fluxos, metadados e alertas. Implementar possibilidade de múltiplos formatos de saída.
+* **Consequência:** PCAP garante fidelidade para análises futuras. Os fluxos diretos, sumarizações e correlações permitirão a exportação de dados, onde o CSV tabular é o formato mais utilizado na ingestão de dados por ferramentas existentes.
 
 ---
 
