@@ -36,7 +36,7 @@ A arquitetura inicial terá cinco camadas principais (ferramentas CLI):
 
 1. Camada de captura e coleta de tráfego bruto da rede dos dispositivos IoT
 > *Ferramenta a ser desenvolvida* para o acionamento de coleta contínua ou com início e término sob demanda, de coleta bruta ou com filtros de elementos de comunicação, armazenamento estático linear e cronológico com retenção de dados para análise assíncrona.
-2. Camada de centralização de logs do gateway da rede
+2. Camada de centralização de logs do gateway da rede e armazenamento de metadados de alertas
 > Camada em que será implementado sistema existente, onde possível a criação de um ou mais canais de armazenamento de registros de logs do gateway da rede e dos sensores de análise de comportamento, com API para possibilitar a consulta externa
 3. Camada de processamento de arquivos coletados e correlação com logs
 > *Ferramenta a ser desenvolvida* para o processamento dos arquivos e logs armazenados, em preparação para geração do dados que serão usados como base na geração dos datasets
