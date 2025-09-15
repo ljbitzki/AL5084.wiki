@@ -83,8 +83,8 @@ A arquitetura inicial terá cinco camadas principais:
 ##### **ADR 004 – Formato de Dataset Padrão**
 
 * **Opções consideradas:** PCAP puro, CICFlowMeter flows, Argus flow logs, JSON estruturado e CSV tabular.
-* **Decisão:** Adotar **PCAP para tráfego bruto estático, CICFlowMeter e Argus flows** e **CSV tabular para metadados e alertas**.
-* **Consequência:** PCAP garante fidelidade total para análises futuras; CSV tabular é o formato mais utilizado na ingestão de dados por ferramentas existentes.
+* **Decisão:** Adotar **PCAP para tráfego bruto estático**, **CICFlowMeter e Argus flows para correlação** e **saída de CSV tabular para metadados e alertas**.
+* **Consequência:** PCAP garante fidelidade total para análises futuras. Os fluxos e sumarizações permitirão a correlação dos dados e o CSV tabular é o formato mais utilizado na ingestão de dados por ferramentas existentes.
 
 ---
 
