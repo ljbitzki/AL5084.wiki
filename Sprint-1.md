@@ -44,7 +44,7 @@ A arquitetura inicial terá quatro camadas principais (ferramentas CLI):
 4. _Camada de interface com IA para ingestão de dataset para análise de comportamento, ataques e vulnerabilidades*_
 > *Ferramenta a ser desenvolvida* para análises de dataset com apoio de SLMs, LLMs e/ou ML, dependendo do contexto de segurança que queira ser analisado.
 
-[![](https://mermaid.ink/img/pako:eNo9UsFum0AQ_ZXVnLBELIxxCaiKZEGFkOLasq1GKviwgrGNYnatYUmaWD7kW3LIve0lV-dP-iVdwPFt35t5783uzgEymSP4sN7Jx2zLSbFlmIr4exILhSRQrRrEvl5d3bD5dJnMpUKeS9K0hh0f3SULpIdC0yziCh_5ky5Hd101blSYI4vlsjH7VIXffiRhUe1lVajiQVZnx6Y0iefJpCBqYzRoyWA8My4x2i7ge1UTZ6f3Xipup1HnOptPA2NGMsOq4iUKJZveUI9cMWS3clOx028t0G7ss7-dtQHaJTECLSK-K575OagTvff0LE132xkujCRC4h9vH6_nBMUrVOz0Z6Xd43hsdC-45hmyTJYsHrN_L39XvfPlF6kAEzZU5OCv-a5CE0qkkjcYDqlgLAW1xRJT8PUx53SfQiqOWrTn4qeUJfiKai0jWW-2F5N6n-sfCAu-IV5eWEKRIwWyFgp8Z9B6gH-AX-Dblte3Ro7rjVzXdm372oQn8D2v71ie5V0PHMt2rcHwaMJzG2r1XWcw1DXni-uMhpZlm4B5oSRNuk1qF-r4H225wNg?type=png)](https://mermaid.live/edit#pako:eNo9UsFum0AQ_ZXVnLBELIxxCaiKZEGFkOLasq1GKviwgrGNYnatYUmaWD7kW3LIve0lV-dP-iVdwPFt35t5783uzgEymSP4sN7Jx2zLSbFlmIr4exILhSRQrRrEvl5d3bD5dJnMpUKeS9K0hh0f3SULpIdC0yziCh_5ky5Hd101blSYI4vlsjH7VIXffiRhUe1lVajiQVZnx6Y0iefJpCBqYzRoyWA8My4x2i7ge1UTZ6f3Xipup1HnOptPA2NGMsOq4iUKJZveUI9cMWS3clOx028t0G7ss7-dtQHaJTECLSK-K575OagTvff0LE132xkujCRC4h9vH6_nBMUrVOz0Z6Xd43hsdC-45hmyTJYsHrN_L39XvfPlF6kAEzZU5OCv-a5CE0qkkjcYDqlgLAW1xRJT8PUx53SfQiqOWrTn4qeUJfiKai0jWW-2F5N6n-sfCAu-IV5eWEKRIwWyFgp8Z9B6gH-AX-Dblte3Ro7rjVzXdm372oQn8D2v71ie5V0PHMt2rcHwaMJzG2r1XWcw1DXni-uMhpZlm4B5oSRNuk1qF-r4H225wNg)
+![graph](https://github.com/ljbitzki/annotations/blob/main/mermaid-diagram-2025-09-20-195618.png)
 
 #### **ADRs Iniciais**
 
@@ -95,3 +95,14 @@ A arquitetura inicial terá quatro camadas principais (ferramentas CLI):
 * Zeek (Sensor de análise de eventos e comportamentos de rede)
 * Argus (Sumarização de tráfego)
 * CICFlowMeter (Processamento de fluxos)
+
+## Meta 3: 22/09/2025
+
+### Definir requisitos da solução:
+
+
+### Estabelecer a arquitetura:
+Pipeline:
+[![](https://mermaid.ink/img/pako:eNpdkc1qwkAQgF9lmVMLUUxjzM-hoInaQ4RSemoiMjWjhia7stn0T3yY0kMfxBfrumoo3dPOfN_MMMwOliInCGFVirflBqViyUPGmX7Dqwi3qpF4fY5Zp3PLRun4XUk8_By-BcuJLSaEWqJ6MT9pI6NFaSSLP1aCz1S2TmScOI0Er5VszppgixgV1qQuXmy8cfooqeBYEVeCzZIzHBs4SYevWF5GtXBi4DS9l5QX_9jUsLt0yA9fZVETS5LZnGUcLFjLIodwhWVNFlQkKzzGsDsWZqA2VFEGof7mKF8yyPheF22RPwlRQahX0WVSNOtN26TZ5qgoLnAtsWqzknhOMhINVxA6tmeaQLiDdwhtJ-gO_MAf9F3nJvBtx4IPnXX73cDx-n7PDtyB63jO3oJPM7bX9T3XAr2oEnJ2Oqe56v4XnwyYUw?type=png)](https://mermaid.live/edit#pako:eNpdkc1qwkAQgF9lmVMLUUxjzM-hoInaQ4RSemoiMjWjhia7stn0T3yY0kMfxBfrumoo3dPOfN_MMMwOliInCGFVirflBqViyUPGmX7Dqwi3qpF4fY5Zp3PLRun4XUk8_By-BcuJLSaEWqJ6MT9pI6NFaSSLP1aCz1S2TmScOI0Er5VszppgixgV1qQuXmy8cfooqeBYEVeCzZIzHBs4SYevWF5GtXBi4DS9l5QX_9jUsLt0yA9fZVETS5LZnGUcLFjLIodwhWVNFlQkKzzGsDsWZqA2VFEGof7mKF8yyPheF22RPwlRQahX0WVSNOtN26TZ5qgoLnAtsWqzknhOMhINVxA6tmeaQLiDdwhtJ-gO_MAf9F3nJvBtx4IPnXX73cDx-n7PDtyB63jO3oJPM7bX9T3XAr2oEnJ2Oqe56v4XnwyYUw)
+
+### Organizar esqueleto da solução:
