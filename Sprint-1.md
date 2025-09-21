@@ -101,39 +101,31 @@ A arquitetura inicial terá quatro camadas principais (ferramentas CLI):
 ### Definir requisitos da solução e estabelecer a arquitetura
 
 *Entidades principais*
-
 1. **Captura (PCAP)**
    * Representa um arquivo de captura de tráfego.
    * Atributos: `id_captura`, `arquivo_pcap`, `interface`, `inicio`, `duracao`.
-
 2. **Fluxo de Rede (Flow)**
    * Unidade de análise derivada da captura.
    * Atributos: `flow_id`, `ip.src`, `srcport`, `ip.dst`, `dstport`, `proto`, `stime`, `ltime`, `dur`.
-
 3. **Features**
    * Conjunto de métricas extraídas de cada fluxo (depende da ferramenta).
    * Atributos: `pkts`, `bytes`, `pkt_len_mean`, `iat_mean`, `tcp_flags_count`, etc.
    * Pode haver **diferentes coleções** de features por fluxo, dependendo se foram extraídas por *Argus*, *CICFlowMeter*, *Tshark* ou *Scapy*.
-
 4. **Dataset**
    * Consolidação de múltiplas tabelas de features em um dataset unificado.
    * Atributos: `id_dataset`, `data_criacao`, `num_fluxos`, `colunas_incluidas`.
    * Relaciona-se com muitos fluxos (cada linha do dataset = 1 fluxo + features + rótulo).
-
 5. **Rótulo (Label)**
    * Identificação do fluxo (supervisionado).
    * Atributos: `id_label`, `flow_id`, `classe` (ex.: `normal`, `malicious`).
-
 6. **Modelo de ML (Model)**
    * Representa um modelo treinado sobre um dataset.
    * Atributos: `id_modelo`, `tipo` (RF/IForest), `parametros`, `arquivo_modelo`.
-
 7. **Predição (Prediction)**
    * Saída da aplicação de um modelo sobre um dataset.
    * Atributos: `id_predicao`, `flow_id`, `classe_prevista`, `confianca` (opcional).
 
 *Relações entre entidades*
-
 - **Captura → Fluxos**
   - Um arquivo de captura (PCAP) contém **vários fluxos**.
 - **Fluxo → Features**
@@ -159,7 +151,7 @@ A arquitetura inicial terá quatro camadas principais (ferramentas CLI):
     [Modelo] 1---N [Predição]
 ```
 
-Pipeline teórico:
+Pipeline:
 
 Captura → Extração de _Features_ → Criação de _Labels_ → Construção do _Dataset_ → Treinamento ML → Avaliação ML → Predição ML → Análise LLM
 
@@ -176,9 +168,9 @@ projeto_dessoft/
 └── predictions/     # (gerado) saídas de predição (CSV)
 ```
 
-* Módulo principal (`projeto.py`): Contém todas as funções utilitárias, processamento de features, ML, e CLI. Cada etapa pode ser chamada separadamente (via argumentos)
-* Artefatos versionáveis: outputs em CSV (ou JSON) e modelos separados em diretórios.
-* Fallbacks embutidos: garantem que o pipeline não quebre caso ferramentas falhem no processamento.
+
+* **CLI para acionamento do pipeline:**
+  * Permitir usar módulos de forma independente ou encadear todo pipeline.
 
 * **Camada de captura**
   * Usa `tshark` (quando disponível), com fallback em `Scapy` e `tcpdump`.
@@ -192,14 +184,10 @@ projeto_dessoft/
     * `scapy` → fallback puro-Python.
     * `tcpdump` → fallback puro-Linux.
   * Saída: CSV(s) com diferentes colunas e granularidades.
-  * Padroniza colunas (`ip.src`, `srcport`, `dstport`, `proto`, etc.).
-  * Faz merges inteligentes (por `flow_id` ou 5-tupla + tempo).
-  * Injeta rótulos (labels) quando disponíveis.
-  * Gera um único dataset CSV final.
+  * Colunas (`ip.src`, `srcport`, `dstport`, `proto`, etc.).
+  * Injeção de rótulos (labels) quando disponíveis.
+  * Geração de dataset CSV final.
+  * Módulo com todas as funções utilitárias, processamento de features, ML, e CLI. Cada etapa pode ser chamada separadamente (via argumentos)
 
 * **Camada de machine learning**
   * Em avaliação
-
-* **CLI para acionamento do pipeline:**
-  * Interface única (`argparse`) com subcomandos: `captura`, `extracao-features`, `gerar-dataset`, `treinar-ml`, `avaliar-ml`, `predicao`.
-  * Permitir usar módulos de forma independente ou encadear todo pipeline.
