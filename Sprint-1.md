@@ -100,9 +100,108 @@ A arquitetura inicial terá quatro camadas principais (ferramentas CLI):
 
 ### Definir requisitos da solução:
 
-
 ### Estabelecer a arquitetura:
-Pipeline:
-[![](https://mermaid.ink/img/pako:eNpdkc1qwkAQgF9lmVMLUUxjzM-hoInaQ4RSemoiMjWjhia7stn0T3yY0kMfxBfrumoo3dPOfN_MMMwOliInCGFVirflBqViyUPGmX7Dqwi3qpF4fY5Zp3PLRun4XUk8_By-BcuJLSaEWqJ6MT9pI6NFaSSLP1aCz1S2TmScOI0Er5VszppgixgV1qQuXmy8cfooqeBYEVeCzZIzHBs4SYevWF5GtXBi4DS9l5QX_9jUsLt0yA9fZVETS5LZnGUcLFjLIodwhWVNFlQkKzzGsDsWZqA2VFEGof7mKF8yyPheF22RPwlRQahX0WVSNOtN26TZ5qgoLnAtsWqzknhOMhINVxA6tmeaQLiDdwhtJ-gO_MAf9F3nJvBtx4IPnXX73cDx-n7PDtyB63jO3oJPM7bX9T3XAr2oEnJ2Oqe56v4XnwyYUw?type=png)](https://mermaid.live/edit#pako:eNpdkc1qwkAQgF9lmVMLUUxjzM-hoInaQ4RSemoiMjWjhia7stn0T3yY0kMfxBfrumoo3dPOfN_MMMwOliInCGFVirflBqViyUPGmX7Dqwi3qpF4fY5Zp3PLRun4XUk8_By-BcuJLSaEWqJ6MT9pI6NFaSSLP1aCz1S2TmScOI0Er5VszppgixgV1qQuXmy8cfooqeBYEVeCzZIzHBs4SYevWF5GtXBi4DS9l5QX_9jUsLt0yA9fZVETS5LZnGUcLFjLIodwhWVNFlQkKzzGsDsWZqA2VFEGof7mKF8yyPheF22RPwlRQahX0WVSNOtN26TZ5qgoLnAtsWqzknhOMhINVxA6tmeaQLiDdwhtJ-gO_MAf9F3nJvBtx4IPnXX73cDx-n7PDtyB63jO3oJPM7bX9T3XAr2oEnJ2Oqe56v4XnwyYUw)
+
+*Entidades principais*
+
+1. **Captura (PCAP)**
+   * Representa um arquivo de captura de tráfego.
+   * Atributos: `id_captura`, `arquivo_pcap`, `interface`, `inicio`, `duracao`.
+
+2. **Fluxo de Rede (Flow)**
+   * Unidade de análise derivada da captura.
+   * Atributos: `flow_id`, `ip.src`, `srcport`, `ip.dst`, `dstport`, `proto`, `stime`, `ltime`, `dur`.
+
+3. **Features**
+   * Conjunto de métricas extraídas de cada fluxo (depende da ferramenta).
+   * Atributos: `pkts`, `bytes`, `pkt_len_mean`, `iat_mean`, `tcp_flags_count`, etc.
+   * Pode haver **diferentes coleções** de features por fluxo, dependendo se foram extraídas por *Argus*, *CICFlowMeter*, *Tshark* ou *Scapy*.
+
+4. **Dataset**
+   * Consolidação de múltiplas tabelas de features em um dataset unificado.
+   * Atributos: `id_dataset`, `data_criacao`, `num_fluxos`, `colunas_incluidas`.
+   * Relaciona-se com muitos fluxos (cada linha do dataset = 1 fluxo + features + rótulo).
+
+5. **Rótulo (Label)**
+   * Identificação do fluxo (supervisionado).
+   * Atributos: `id_label`, `flow_id`, `classe` (ex.: `normal`, `malicious`).
+
+6. **Modelo de ML (Model)**
+   * Representa um modelo treinado sobre um dataset.
+   * Atributos: `id_modelo`, `tipo` (RF/IForest), `parametros`, `arquivo_modelo`.
+
+7. **Predição (Prediction)**
+   * Saída da aplicação de um modelo sobre um dataset.
+   * Atributos: `id_predicao`, `flow_id`, `classe_prevista`, `confianca` (opcional).
+
+*Relações entre entidades*
+
+- **Captura → Fluxos**
+  - Um arquivo de captura (PCAP) contém **vários fluxos**.
+- **Fluxo → Features**
+  - Cada arquivo resultando de fluxos gera **um conjunto de features** (dependendo da ferramenta usada).
+- **Dataset → Fluxos + Features + Labels (pode haver _0_ ou _n_)**
+  - Um dataset consolida features e rótulos de **vários fluxos**.
+- **Modelo → Dataset**
+  - **Um dataset** é usado como entrada para o treinamento de **um ou vários modelos**.
+- **Predição → Modelo + Dataset**
+  - Uma predição é o resultado da aplicação de **um modelo treinado sobre um dataset**.
+
+```
+[Captura] 1---N [Fluxos] N---N [Features]
+                  1   1
+                  |   |
+                  |   | (pode ter)
+                  |   N
+                  | [Label]
+    [Dataset] 1---N
+     1
+     |
+     N
+    [Modelo] 1---N [Predição]
+```
+
+Pipeline teórico:
+
+Captura → Extração de _Features_ → Criação de _Labels_ → Construção do _Dataset_ → Treinamento ML → Avaliação ML → Predição ML → Análise LLM
 
 ### Organizar esqueleto da solução:
+
+Estrutura lógica inicial / esqueleto da soluação (campo das ideias):
+```
+projeto_dessoft/
+├── projeto.py       # Script principal com CLI e todas as funções
+├── captures/        # (gerado) arquivos .pcap de captura
+├── features/        # (gerado) CSVs de features extraídas
+├── datasets/        # (gerado) datasets consolidados rotulados
+├── models/          # (gerado) modelos ML treinados (.joblib)
+└── predictions/     # (gerado) saídas de predição (CSV)
+```
+
+* Módulo principal (`projeto.py`): Contém todas as funções utilitárias, processamento de features, ML, e CLI. Cada etapa pode ser chamada separadamente (via argumentos)
+* Artefatos versionáveis: outputs em CSV (ou JSON) e modelos separados em diretórios.
+* Fallbacks embutidos: garantem que o pipeline não quebre caso ferramentas falhem no processamento.
+
+* **Camada de captura**
+  * Usa `tshark` (quando disponível), com fallback em `Scapy` e `tcpdump`.
+  * Gera arquivo `.pcap` como insumo para etapas seguintes.
+
+* **Camada de extração de *features e consolidação/dataset***
+  * Diferentes backends:
+    * `argus/ra` → geração de fluxos.
+    * `cicflowmeter` → geração de fluxos.
+    * `tshark` → per-packet CSV + agregação em Python.
+    * `scapy` → fallback puro-Python.
+    * `tcpdump` → fallback puro-Linux.
+  * Saída: CSV(s) com diferentes colunas e granularidades.
+  * Padroniza colunas (`ip.src`, `srcport`, `dstport`, `proto`, etc.).
+  * Faz merges inteligentes (por `flow_id` ou 5-tupla + tempo).
+  * Injeta rótulos (labels) quando disponíveis.
+  * Gera um único dataset CSV final.
+
+* **Camada de machine learning**
+  * Em avaliação
+
+* **CLI para acionamento do pipeline:**
+  * Interface única (`argparse`) com subcomandos: `captura`, `extracao-features`, `gerar-dataset`, `treinar-ml`, `avaliar-ml`, `predicao`.
+  * Permitir usar módulos de forma independente ou encadear todo pipeline.
