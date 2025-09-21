@@ -98,9 +98,7 @@ A arquitetura inicial terá quatro camadas principais (ferramentas CLI):
 
 ## Meta 3: 22/09/2025
 
-### Definir requisitos da solução:
-
-### Estabelecer a arquitetura:
+### Definir requisitos da solução e estabelecer a arquitetura
 
 *Entidades principais*
 
@@ -165,7 +163,7 @@ Pipeline teórico:
 
 Captura → Extração de _Features_ → Criação de _Labels_ → Construção do _Dataset_ → Treinamento ML → Avaliação ML → Predição ML → Análise LLM
 
-### Organizar esqueleto da solução:
+### Organizar esqueleto da solução
 
 Estrutura lógica inicial / esqueleto da soluação (campo das ideias):
 ```
