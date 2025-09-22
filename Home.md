@@ -1,1 +1,6 @@
-Welcome to the AL5084 wiki!
+* [Sprint 1](https://github.com/ljbitzki/AL5084/wiki/Sprint-1)
+  * [Meta 1 - 08/09/2025](https://github.com/ljbitzki/AL5084/wiki/Sprint-1#meta-1-08092025)
+  * [Meta 2 - 15/09/2025](https://github.com/ljbitzki/AL5084/wiki/Sprint-1#meta-2-15092025)
+  * [Meta 3 - 22/09/2025](https://github.com/ljbitzki/AL5084/wiki/Sprint-1#meta-3-22092025)
+* [Sprint 2](https://github.com/ljbitzki/AL5084/wiki/Sprint-2)
+  * [Meta 4 - 29/09/2025](https://github.com/ljbitzki/AL5084/wiki/Sprint-2#meta-1-29092025)
