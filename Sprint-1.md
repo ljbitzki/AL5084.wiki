@@ -117,7 +117,7 @@ A arquitetura inicial terá quatro camadas principais (ferramentas CLI):
    * Relaciona-se com muitos fluxos (cada linha do dataset = 1 fluxo + features + rótulo).
 5. **Rótulo (Label)**
    * Identificação do fluxo (supervisionado).
-   * Atributos: `id_label`, `flow_id`, `classe` (ex.: `normal`, `malicious`).
+   * Atributos: `id_label`, `flow_id`, `classe` (ex.: `normal`, `suspect`, `malicious`).
 6. **Modelo de ML (Model)**
    * Representa um modelo treinado sobre um dataset.
    * Atributos: `id_modelo`, `tipo` (RF/IForest), `parametros`, `arquivo_modelo`.
@@ -160,20 +160,24 @@ Captura → Extração de _Features_ → Criação de _Labels_ → Construção 
 Estrutura lógica inicial / esqueleto da soluação (campo das ideias):
 ```
 projeto_dessoft/
-├── projeto.py       # Script principal com CLI e todas as funções
-├── captures/        # (gerado) arquivos .pcap de captura
-├── features/        # (gerado) CSVs de features extraídas
-├── datasets/        # (gerado) datasets consolidados rotulados
-├── models/          # (gerado) modelos ML treinados (.joblib)
-└── predictions/     # (gerado) saídas de predição (CSV)
+├── principal.py       # Script principal com CLI e todas as funções
+├── cap.py             # Funções relativas ao módulo de captura
+├── feat.py            # Funções relativas ao módulo de extração de features
+├── ds.py              # Funções relativas ao módulo de geração de datasets
+├── ml.py              # Funções relativas ao módulo de treinamento de Machine Learning
+├── pred.py            # Funções relativas ao módulo de geração de relatório de predições
+├── captures/          # diretório com arquivos .pcap de captura
+├── features/          # diretório de CSVs de features extraídas
+├── datasets/          # diretório de datasets consolidados rotulados
+├── models/            # diretório de treinamentos de modelos
+└── predictions/       # diretório de relatórios de predição (CSV)
 ```
-
 
 * **CLI para acionamento do pipeline:**
   * Permitir usar módulos de forma independente ou encadear todo pipeline.
 
 * **Camada de captura**
-  * Usa `tshark` (quando disponível), com fallback em `Scapy` e `tcpdump`.
+  * Usa `tshark` (quando disponível no SO), com fallback em `Scapy` e `tcpdump`.
   * Gera arquivo `.pcap` como insumo para etapas seguintes.
 
 * **Camada de extração de *features e consolidação/dataset***
@@ -187,7 +191,7 @@ projeto_dessoft/
   * Colunas (`ip.src`, `srcport`, `dstport`, `proto`, etc.).
   * Injeção de rótulos (labels) quando disponíveis.
   * Geração de dataset CSV final.
-  * Módulo com todas as funções utilitárias, processamento de features, ML, e CLI. Cada etapa pode ser chamada separadamente (via argumentos)
+  * CLI com todas as funções utilitárias, processamento de features, ML e predição. Cada etapa pode ser chamada separadamente (via argumentos)
 
 * **Camada de machine learning**
   * Em avaliação
