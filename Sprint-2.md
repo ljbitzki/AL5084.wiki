@@ -30,6 +30,10 @@
   - Utilização da [wiki](https://github.com/ljbitzki/AL5084/wiki) para o registro do progresso e documenta e do [README.md](https://github.com/ljbitzki/AL5084/blob/main/README.md) para a documentação técnica.
   - Utilização de [painel](https://github.com/users/ljbitzki/projects/1) de projeto do próprio Github para o controle das tarefas.
 
+
+***
+
+<!--
 ## Meta 2.1: 13/10/2025
 ### Continuação da implementação de funcionalidades adicionais.
 > Progresso significativo com funcionalidades adicionais (funcionando).
@@ -42,6 +46,10 @@
 ### Continuação da documentação.
 > Evolução na documentação.
 
+
+***
+
+
 ## Meta 3.1: 20/10/2025
 ### Finalização da implementação de funcionalidades adicionais.
 > Funcionalidades implementadas e funcionando conforme o esperado.
@@ -52,4 +60,4 @@
 
 ## Meta 3.3: 20/10/2025
 ### Conclusão da documentação.
-> Documentação completa, clara e detalhada.
+> Documentação completa, clara e detalhada. -->
