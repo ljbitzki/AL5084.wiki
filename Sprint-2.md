@@ -21,7 +21,9 @@
   - CICFlowMeter apresenta falha quando a captura é incompleta (com interrupção), necessário tentar contornar esses casos.
   - Estudar a possibilidade de execução em paralelo (talvez usar Celery?).
   - Estudar e melhorar as features extraídas (todas as ferramentas).
-    - Avaliação será em paralelo com o desenvolvimento do módulo de geração e concolidação de datasets.
+    - Avaliação será em paralelo com o desenvolvimento do módulo de geração e consolidação de datasets.
+- Desenvolver módulo de geração e consolidação de datasets.
+- Desenvolver módulo de análise e predição com Machine Learning.
 
 ## Meta 1.3: 06/10/2025
 ### Início da documentação.
