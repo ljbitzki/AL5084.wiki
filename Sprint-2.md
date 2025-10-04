@@ -29,7 +29,7 @@
 ### Início da documentação.
 > Início da documentação.
 - Documentação inicial do ambiente de desenvolvimento, requisitos técnicos de reprodução e funcionalidades implementadas.
-  - Utilização da [wiki](https://github.com/ljbitzki/AL5084/wiki) para o registro do progresso e documenta e do [README.md](https://github.com/ljbitzki/AL5084/blob/main/README.md) para a documentação técnica.
+  - Utilização da [wiki](https://github.com/ljbitzki/AL5084/wiki) para o registrp do progresso das (atividades x aulas) e documentação e do [README.md](https://github.com/ljbitzki/AL5084/blob/main/README.md) para a documentação técnica.
   - Utilização de [painel](https://github.com/users/ljbitzki/projects/1) de projeto do próprio Github para o controle das tarefas.
 
 
