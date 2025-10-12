@@ -35,7 +35,6 @@
 
 ***
 
-<!--
 ## Meta 2.1: 13/10/2025
 ### Continuação da implementação de funcionalidades adicionais.
 > Progresso significativo com funcionalidades adicionais (funcionando).
@@ -51,7 +50,7 @@
 
 ***
 
-
+<!--
 ## Meta 3.1: 20/10/2025
 ### Finalização da implementação de funcionalidades adicionais.
 > Funcionalidades implementadas e funcionando conforme o esperado.
