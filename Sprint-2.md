@@ -55,6 +55,7 @@
 - Início do desenvolvimento do módulo de geração de datasets e incorporação na interface Streamlit ajuda a compôr o pipeline do objetivo da ferramenta.
 - Versão inicial do visualizador dos arquivos de features/fluxos facilita o acompanhamento dos arquivos gerados.
 - _CICFlowMeter ainda apresenta dificuldades de execução dependendo do tipo de arquivo de captura._
+  - Avaliar a incorporação do NTLFlowLyzer (Fork do CICFlowMeter).
 
 ## Meta 2.3: 13/10/2025
 ### Continuação da documentação.
