@@ -66,7 +66,6 @@
 
 ***
 
-<!--
 ## Meta 3.1: 20/10/2025
 ### Finalização da implementação de funcionalidades adicionais.
 > Funcionalidades implementadas e funcionando conforme o esperado.
@@ -77,4 +76,4 @@
 
 ## Meta 3.3: 20/10/2025
 ### Conclusão da documentação.
-> Documentação completa, clara e detalhada. -->
+> Documentação completa, clara e detalhada.
