@@ -45,7 +45,7 @@ A arquitetura inicial terá quatro camadas principais (ferramentas CLI):
 > *Ferramenta a ser desenvolvida* para análises de dataset com apoio de SLMs, LLMs e/ou ML, dependendo do contexto de segurança que queira ser analisado.
 
 <!-- ![graph](https://github.com/ljbitzki/annotations/blob/main/mermaid-diagram-2025-09-20-195618.png) -->
-![graph](https://github.com/ljbitzki/AL5084/blob/main/assets/6.png)
+![graph](https://raw.githubusercontent.com/ljbitzki/AL5084/main/assets/6.png)
 
 #### **ADRs Iniciais**
 
