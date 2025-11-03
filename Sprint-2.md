@@ -71,7 +71,7 @@
 > Funcionalidades implementadas e funcionando conforme o esperado.
 - Inclusão do [NTLFlowLyzer](https://github.com/ahlashkari/NTLFlowLyzer) no módulo de extração de features.
 
-## Meta 3.2: 20/10/2025
+## Meta 3.2: 27/10/2025
 ### Finalização das otimizações.
 > Otimizações aplicadas com impacto positivo significativo e mensurável.
 - Adaptação da CLI para o suporte completo ao enfileiramento de tarefas com o Celery.
@@ -79,8 +79,9 @@
 - Inclusão do NTLFlowLyzer no pipeline do módulo de extração de features.
 - Internacionalização do código.
 
-## Meta 3.3: 20/10/2025
+## Meta 3.3: 03/11/2025
 ### Conclusão da documentação.
 > Documentação completa, clara e detalhada.
 - Inclusão do streamlit na documentação.
 - Inclusão dos passos de instalação do NTLFlowLyzer.
+- Criação do processo de coleta e extração contínua e automatizada.
