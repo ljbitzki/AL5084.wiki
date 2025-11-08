@@ -15,16 +15,9 @@
 1. Geração de relatórios sobre vulnerabilidades e comportamento malicioso com apoio de IA.
 
 #### Requisitos não funcionais:
-- Criação de mecanismo de captura e armazenamento de dados brutos de tráfego de rede:
-  - Armazenamento deve ser fracionado e identificado em ordem cronológica, com retenção dos dados de pelo menos os últimos **_n_** dias (dependendo do volume e capacidade).
-- Definição e implementação de ferramenta de armazenamento centralizado dos logs dos serviços de rede oferecidos pelo equipamento gateway da rede:
-  - A retenção dos registros deve ser feita em ferramenta que possibilite consultas complexas diretamente via API, possibilitando sumarizações por identificadores específicos (serviços, portas, clientes, etc).
-- Desenvolvimento de ferramenta para análise de dados de tráfego:
-  - Ferramenta deve ser capaz de sumarizar informações por cliente e outros conjuntos de elementos identificadores de tráfego (porta, origem, destino, protocolo, entre outros);
-- Desenvolvimento de ferramenta para análise de registros dos serviços de rede do gateway:
-  - Ferramenta deve extrair informações baseadas por tipo de serviço, janela de tempo e outros elementos identificadores de cliente; 
-- Integração com IA para geração de relatórios e insights sobre comportamento malicioso e vulnerabilidades:
-  - Em avaliação com a Disciplina Laboratório de Inteligência Artificial Aplicada.
+- Capturas em formato .pcap contínuo ou fracionado, com capacidade de parar e iniciar novo ciclo em menos de 1 segundo.
+- Capacidade de processar fluxos de pelo menos 100Mbps.
+- Extração de fluxos deve ocorrer em menos tempo que o período de uma captura fracionada, por exemplo, se forem capturas de 10 segundos, o processamento deve ocorrer em menos de 10 segundos.
 
 ## Meta 2: 15/09/2025
 
