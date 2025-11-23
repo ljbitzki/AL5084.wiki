@@ -8,3 +8,4 @@
   * [Meta 3 - 20/10/2025 - 03/11/2025](https://github.com/ljbitzki/AL5084/wiki/Sprint-2#meta-31-20102025)
 * [Sprint 3](https://github.com/ljbitzki/AL5084/wiki/Sprint-3)
   * [Meta 1 - 17/11/2025](https://github.com/ljbitzki/AL5084/wiki/Sprint-3#meta-1-17112025)
+  * [Meta 2 - 24/11/2025](https://github.com/ljbitzki/AL5084/wiki/Sprint-3#meta-2-24112025)
