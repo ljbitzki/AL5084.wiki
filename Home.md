@@ -1,3 +1,4 @@
+## Português (pt_br)
 * [Sprint 1](https://github.com/ljbitzki/AL5084/wiki/Sprint-1)
   * [Meta 1 - 08/09/2025](https://github.com/ljbitzki/AL5084/wiki/Sprint-1#meta-1-08092025)
   * [Meta 2 - 15/09/2025](https://github.com/ljbitzki/AL5084/wiki/Sprint-1#meta-2-15092025)
@@ -9,3 +10,17 @@
 * [Sprint 3](https://github.com/ljbitzki/AL5084/wiki/Sprint-3)
   * [Meta 1 - 17/11/2025](https://github.com/ljbitzki/AL5084/wiki/Sprint-3#meta-1-17112025)
   * [Meta 2 - 24/11/2025](https://github.com/ljbitzki/AL5084/wiki/Sprint-3#meta-2-24112025)
+
+--- 
+## English (en_us)
+* [Sprint 1](https://github.com/ljbitzki/AL5084/wiki/Sprint-1)
+  * [Goal 1 - 08/09/2025](https://github.com/ljbitzki/AL5084/wiki/Sprint-1#meta-1-08092025)
+  * [Goal 2 - 15/09/2025](https://github.com/ljbitzki/AL5084/wiki/Sprint-1#meta-2-15092025)
+  * [Goal 3 - 22/09/2025](https://github.com/ljbitzki/AL5084/wiki/Sprint-1#meta-3-22092025)
+* [Sprint 2](https://github.com/ljbitzki/AL5084/wiki/Sprint-2)
+  * [Goal 1 - 06/10/2025](https://github.com/ljbitzki/AL5084/wiki/Sprint-2#meta-11-06102025)
+  * [Goal 2 - 13/10/2025](https://github.com/ljbitzki/AL5084/wiki/Sprint-2#meta-21-13102025)
+  * [Goal 3 - 20/10/2025 - 03/11/2025](https://github.com/ljbitzki/AL5084/wiki/Sprint-2#meta-31-20102025)
+* [Sprint 3](https://github.com/ljbitzki/AL5084/wiki/Sprint-3)
+  * [Goal 1 - 17/11/2025](https://github.com/ljbitzki/AL5084/wiki/Sprint-3#meta-1-17112025)
+  * [Goal 2 - 24/11/2025](https://github.com/ljbitzki/AL5084/wiki/Sprint-3#meta-2-24112025)
