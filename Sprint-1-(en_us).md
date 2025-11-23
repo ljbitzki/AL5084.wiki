@@ -168,6 +168,7 @@ project_dessoft/
 ├── datasets/     # directory of labeled consolidated datasets
 ├── models/       # directory of model training data
 └── predictions/  # directory of prediction reports (CSV)
+```
 
 * **CLI for pipeline triggering:**
   * Allows using modules independently or chaining the entire pipeline.
