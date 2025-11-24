@@ -22,3 +22,10 @@
 - Diversas melhorias na documentação
   - Adicionadas `Docstrings` em todas as funções dos módulos
   - Adicionados comentários em todos os elementos lógicos
+
+### Melhorias no processo de geração de datasets consolidados
+- Sumarização de features e identificação/remoção de linhas sem dados relevantes
+
+### Melhorias no módulo de ML não-supervisionado
+- Saída ordenada por maior diferença e pontuação
+  - Protótipo de rotulamento (visando futuro módulo ML supervisionado)
