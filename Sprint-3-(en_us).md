@@ -20,5 +20,12 @@
 ### System Documentation
 - Completion of code internationalization, README.md and Wiki.
 - Several improvements to the documentation
-  - Added `Docstrings` to all module functions
-  - Added comments to all logical elements
+- Added `Docstrings` to all module functions
+- Added comments to all logical elements
+
+### Improvements to the consolidated dataset generation process
+- Summarization of features and identification/removal of rows without relevant data
+
+### Improvements to the unsupervised ML module
+- Output ordered by largest difference and score
+  - Labeling prototype (aiming at future supervised ML module)
