@@ -10,6 +10,7 @@
 * [Sprint 3](https://github.com/ljbitzki/AL5084/wiki/Sprint-3)
   * [Meta 1 - 17/11/2025](https://github.com/ljbitzki/AL5084/wiki/Sprint-3#meta-1-17112025)
   * [Meta 2 - 24/11/2025](https://github.com/ljbitzki/AL5084/wiki/Sprint-3#meta-2-24112025)
+  * [Meta 3 - 01/12/2025](https://github.com/ljbitzki/AL5084/wiki/Sprint-3#meta-3-01122025)
 
 --- 
 ## English (en_us)
@@ -24,3 +25,4 @@
 * [Sprint 3](https://github.com/ljbitzki/AL5084/wiki/Sprint-3-(en_us))
   * [Goal 1 - 11/17/2025](https://github.com/ljbitzki/AL5084/wiki/Sprint-3-(en_us)#goal-1-11172025)
   * [Goal 2 - 11/24/2025](https://github.com/ljbitzki/AL5084/wiki/Sprint-3-(en_us)#goal-2-11242025)
+  * [Goal 3 - 12/01/2025](https://github.com/ljbitzki/AL5084/wiki/Sprint-3-(en_us)#goal-3-01122025)
