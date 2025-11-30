@@ -29,3 +29,20 @@
 ### Melhorias no módulo de ML não-supervisionado
 - Saída ordenada por maior diferença e pontuação
   - Protótipo de rotulamento (visando futuro módulo ML supervisionado)
+
+## Meta 3: 01/12/2025
+### Melhorias de implementação
+- Estudando melhor como seria a evolução da análise de dados de tráfego não-supervisionado para o rotulamento e análise supervisionada, identifiquei que primeiro preciso capturar tráfego real para aplicar o ML não-supervisionado e criar um `baseline` do que é tráfego `normal`.
+  - Após observar e estudar a distribuição do tráfego normal, será necessário criar um cenário idêntico onde possa criar ataques deliberados e sob demanda para aí sim incluir rotulamento específico para os fluxos sabidamente maliciosos.
+
+#### Inclusão de dois novos módulos de Machine Learning não-supervisionado
+- Criação de módulo de Machine Learning **Local Outlier Factor (LOF)**
+- Criação de módulo de Machine Learning **K-means clustering (Kmeans)**
+  - Desta forma, há três módulos não-supervisionados para comparação de resultados.
+
+### Melhorias de documentação
+- Refatoração de todos os `Docstrings`
+- Criação de documentação por `Docstrings` através do módulo `Sphinx`
+
+### Apresentação final da Sprint 3.
+- Apresentação da Sprint 3 na aula de 01/12/2025.
